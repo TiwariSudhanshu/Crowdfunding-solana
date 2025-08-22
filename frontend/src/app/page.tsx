@@ -1,3 +1,8 @@
+"use client";
+// import { useProgram } from "@/lib/useProgram";
+import { useWallet } from "@solana/wallet-adapter-react";
+import { WalletMultiButton } from "@solana/wallet-adapter-react-ui"
+
 export default function HomePage() {
   const campaigns = [
     {
@@ -25,6 +30,8 @@ export default function HomePage() {
       deadline: "2024-04-10",
     },
   ]
+    const { publicKey } = useWallet();
+  // const program = useProgram();
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-gray-950 via-gray-900 to-black py-8">
@@ -35,6 +42,12 @@ export default function HomePage() {
             Support innovative projects and make a difference in the world
           </p>
         </div>
+      <div className="flex flex-col items-center justify-center h-screen gap-6">
+      <WalletMultiButton />  {/* wallet connect UI */}
+
+      {publicKey && <p>Connected Wallet: {publicKey.toBase58()}</p>}
+      {/* {program && <p>Program ready to call instructions!</p>} */}
+    </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {campaigns.map((campaign) => (
