@@ -35,7 +35,7 @@ export default function CampaignDetailsPage({ params }: { params: { id: string }
 
       try {
         const pubkey = new PublicKey(params.id)
-        const account = await program.account.campaign.fetch(pubkey)
+        const account = await (program.account as any).campaign.fetch(pubkey)
 
         setCampaign({
           id: params.id,
@@ -79,7 +79,7 @@ export default function CampaignDetailsPage({ params }: { params: { id: string }
       setDonationAmount("")
 
       // Refresh campaign data
-      setCampaign((prev) => ({
+      setCampaign((prev:any) => ({
         ...prev,
         raised: prev.raised + Number.parseFloat(donationAmount),
       }))

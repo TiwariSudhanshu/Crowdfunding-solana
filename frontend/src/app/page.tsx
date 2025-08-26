@@ -27,10 +27,10 @@ export default function HomePage() {
     if (!program) return
     setLoading(true)
     try {
-      const accounts = await program.account.campaign.all()
+      const accounts = await (program.account as any).campaign.all();
 
       // Map account data into something UI-friendly
-      const parsed = accounts.map((c, index) => ({
+      const parsed = accounts.map((c:any, index:any) => ({
         id: index, // you can also use c.publicKey.toBase58()
         pubkey: c.publicKey.toBase58(),
         title: c.account.title,

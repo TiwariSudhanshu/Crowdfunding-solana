@@ -30,7 +30,7 @@ export default function MyCampaignsPage() {
       setError(null)
 
       try {
-        const accounts = await program.account.campaign.all([
+        const accounts = await (program.account as any).campaign.all([
           {
             memcmp: {
               offset: 8, // after discriminator
@@ -39,7 +39,7 @@ export default function MyCampaignsPage() {
           },
         ])
 
-        const formatted = accounts.map((acc) => ({
+        const formatted = accounts.map((acc:any) => ({
           id: acc.publicKey.toBase58(),
           title: acc.account.title,
           description: acc.account.description,
