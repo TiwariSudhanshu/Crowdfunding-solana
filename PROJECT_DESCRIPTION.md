@@ -1,6 +1,6 @@
 # Project Description
 
-**Deployed Frontend URL:** [TODO: Link to your deployed frontend]  
+**Deployed Frontend URL:** https://crowdfunding-solana-zeta.vercel.app/ 
 **Solana Program ID:** 69C81zKa4cbk9oCNYPys2AV5NCAvQntxGT641o1zWRig
 
 ---
