@@ -1,7 +1,7 @@
 use anchor_lang::prelude::*;
 use anchor_lang::system_program::{self, Transfer};
 
-declare_id!("6NsqHtvPWPvH7bymbP2btKSwcBYY5TrvVSdbCdgBGfuz");
+declare_id!("69C81zKa4cbk9oCNYPys2AV5NCAvQntxGT641o1zWRig");
 
 #[program]
 pub mod crowdfunding {

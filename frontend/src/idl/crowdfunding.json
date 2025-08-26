@@ -1,5 +1,5 @@
 {
-  "address": "F46CmmjdyMG6rmmyDCT1WbApi34qXbMgtLFFvcimWNRQ",
+  "address": "69C81zKa4cbk9oCNYPys2AV5NCAvQntxGT641o1zWRig",
   "metadata": {
     "name": "crowdfunding",
     "version": "0.1.0",
@@ -118,6 +118,11 @@
       ],
       "accounts": [
         {
+          "name": "donor",
+          "writable": true,
+          "signer": true
+        },
+        {
           "name": "campaign",
           "writable": true,
           "pda": {
@@ -175,11 +180,6 @@
               }
             ]
           }
-        },
-        {
-          "name": "donor",
-          "writable": true,
-          "signer": true
         },
         {
           "name": "system_program",
@@ -207,6 +207,11 @@
       ],
       "accounts": [
         {
+          "name": "creator",
+          "writable": true,
+          "signer": true
+        },
+        {
           "name": "campaign",
           "writable": true,
           "pda": {
@@ -264,11 +269,6 @@
               }
             ]
           }
-        },
-        {
-          "name": "creator",
-          "writable": true,
-          "signer": true
         }
       ],
       "args": []

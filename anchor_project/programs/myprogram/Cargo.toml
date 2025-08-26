@@ -1,12 +1,12 @@
 [package]
-name = "myprogram"
+name = "crowdfunding"
 version = "0.1.0"
 description = "Created with Anchor"
 edition = "2021"
 
 [lib]
 crate-type = ["cdylib", "lib"]
-name = "myprogram"
+name = "crowdfunding"
 
 [features]
 default = []
@@ -16,7 +16,9 @@ no-idl = []
 no-log-ix-name = []
 idl-build = ["anchor-lang/idl-build"]
 
-
 [dependencies]
 anchor-lang = "0.31.1"
 
+[package.metadata.anchor]
+program-id = "69C81zKa4cbk9oCNYPys2AV5NCAvQntxGT641o1zWRig"
+keypair = "../../target/deploy/crowdfunding-keypair.json"
