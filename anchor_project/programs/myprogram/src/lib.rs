@@ -124,6 +124,8 @@ pub struct Vault {
 #[derive(Accounts)]
 #[instruction(title: String)]
 pub struct CreateCampaign<'info> {
+     #[account(mut)]
+    pub creator: Signer<'info>,
     #[account(
         init,
         payer = creator,
@@ -142,13 +144,14 @@ pub struct CreateCampaign<'info> {
     )]
     pub vault: Account<'info, Vault>,
 
-    #[account(mut)]
-    pub creator: Signer<'info>,
+   
     pub system_program: Program<'info, System>,
 }
 
 #[derive(Accounts)]
 pub struct Donate<'info> {
+        #[account(mut)]
+    pub donor: Signer<'info>,
     #[account(
         mut,
         seeds = [b"campaign", campaign.creator.as_ref(), campaign.title.as_bytes()],
@@ -163,13 +166,15 @@ pub struct Donate<'info> {
     )]
     pub vault: Account<'info, Vault>,
 
-    #[account(mut)]
-    pub donor: Signer<'info>,
+
     pub system_program: Program<'info, System>,
 }
 
 #[derive(Accounts)]
 pub struct Withdraw<'info> {
+
+    #[account(mut)]
+    pub creator: Signer<'info>,
     #[account(
         mut,
         seeds = [b"campaign", campaign.creator.as_ref(), campaign.title.as_bytes()],
@@ -184,8 +189,6 @@ pub struct Withdraw<'info> {
     )]
     pub vault: Account<'info, Vault>,
 
-    #[account(mut)]
-    pub creator: Signer<'info>,
 }
 
 #[event]

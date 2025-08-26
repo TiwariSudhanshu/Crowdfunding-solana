@@ -4,7 +4,7 @@ import { useAnchorWallet, useConnection } from "@solana/wallet-adapter-react";
 import { PublicKey } from "@solana/web3.js";
 import { useMemo } from "react";
 
-const programId = new PublicKey(process.env.NEXT_PUBLIC_PROGRAM_ID!);
+// const programId = new PublicKey(process.env.NEXT_PUBLIC_PROGRAM_ID!);
 
 export function useProgram() {
   const wallet = useAnchorWallet();

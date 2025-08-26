@@ -1,5 +1,5 @@
 {
-  "address": "6NsqHtvPWPvH7bymbP2btKSwcBYY5TrvVSdbCdgBGfuz",
+  "address": "F46CmmjdyMG6rmmyDCT1WbApi34qXbMgtLFFvcimWNRQ",
   "metadata": {
     "name": "crowdfunding",
     "version": "0.1.0",
@@ -20,6 +20,11 @@
         244
       ],
       "accounts": [
+        {
+          "name": "creator",
+          "writable": true,
+          "signer": true
+        },
         {
           "name": "campaign",
           "writable": true,
@@ -74,11 +79,6 @@
               }
             ]
           }
-        },
-        {
-          "name": "creator",
-          "writable": true,
-          "signer": true
         },
         {
           "name": "system_program",
