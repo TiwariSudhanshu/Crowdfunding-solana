@@ -54,15 +54,7 @@ export default function CreateCampaignPage() {
         return
       }
 
-      const [campaignPda] = PublicKey.findProgramAddressSync(
-        [Buffer.from("campaign"), publicKey.toBuffer(), Buffer.from(title)],
-        program.programId,
-      )
 
-      const [vaultPda] = PublicKey.findProgramAddressSync(
-        [Buffer.from("vault"), publicKey.toBuffer(), Buffer.from(title)],
-        program.programId,
-      )
 
       const signature = await program.methods.createCampaign(title, description, goalAmount, deadlineTimestamp).rpc()
 
